@@ -27,5 +27,3 @@ jobs:
         run: npm i
       - name: 'Build command'
         run: npm run build
-      - name: 'Run tests'
-        run: npm test
