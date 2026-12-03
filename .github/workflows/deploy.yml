@@ -10,6 +10,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      - run: docker build . -t kiran070/e-commerce-web
-      - run: echo ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USERNAME }} --password-stdin
-      - run: docker push kiran070/e-commerce-web:tagname
+      - run: docker build . -t kiran070/e-commerce-web:latest
+      - run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+      - run: docker push kiran070/e-commerce-web:latest
