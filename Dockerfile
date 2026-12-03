@@ -1,3 +1,4 @@
+
 # Stage 1: Build Angular application
 FROM node:22-alpine AS build
 
@@ -9,21 +10,20 @@ COPY package*.json ./
 # Install dependencies
 RUN npm ci
 
-# Copy application source
+# Copy Angular source code
 COPY . .
 
-# Build Angular production application
-RUN npm run build -- --configuration production
+# Build Angular application
+RUN npm run build
 
+# Stage 2: Nginx production server
+FROM nginx:alpine
 
-# Stage 2: Serve using Nginx
-FROM nginx:alpine AS production
-
-# Remove default Nginx content
+# Remove default Nginx files
 RUN rm -rf /usr/share/nginx/html/*
 
 # Copy Angular build output
-COPY --from=build /app/dist/shopping-web/browser /usr/share/nginx/html
+COPY --from=build /app/dist/e-commerce-web/ /usr/share/nginx/html/
 
 # Copy Nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
